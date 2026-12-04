@@ -1,0 +1,40 @@
+
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white p-3">
+            <h5>Total Students</h5>
+            <h2>{{ student_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white p-3">
+            <h5>Total Tasks</h5>
+            <h2>{{ task_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark p-3">
+            <h5>Attendance Records</h5>
+            <h2>{{ attendance_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-dark text-white p-3">
+            <h5>Assigned Tasks</h5>
+            <h2>{{ assigned_task_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

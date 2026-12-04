@@ -1,0 +1,139 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="/">
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            Student Task Manager
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Dashboard</a>
+                </li>
+
+                <!-- Students -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Students
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="/students/">
+                                Student List
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/add_student/">
+                                Add Student
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Attendance -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Attendance
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="/attendance">
+                                Mark Attendance
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/attendance_report">
+                                Attendance Report
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/attendance_summary">
+                                Attendance Summary
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Tasks -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#"
+                       role="button" data-bs-toggle="dropdown"
+                       aria-expanded="false">
+                        Tasks
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="/tasks">
+                                Task List
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/add_task">
+                                Add Task
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/assign_task">
+                                Assign Task
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/student_tasks">
+                                Student Tasks
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="/performance_report">
+                                Performance Report
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- Right Side -->
+            <div class="d-flex align-items-center gap-3">
+
+                {% if session.get('user_id') %}
+                    <span class="navbar-text text-light">
+                        Welcome, {{ session.get('full_name', 'User') }}
+                    </span>
+
+                    <form action="/logout" method="POST" class="m-0">
+                        <button type="submit"
+                                class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="/login" class="btn btn-outline-light btn-sm">
+                        Login
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</nav>
