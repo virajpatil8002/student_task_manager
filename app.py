@@ -4,7 +4,7 @@ from db_config import get_database_connection
 
 app = Flask(__name__)
 
-app.secret_key='student_task_manager'
+app.secret_key='students_task_manager'
 
 
 # HOME PAGE / DASHBOARD
